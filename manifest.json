@@ -1,1 +1,18 @@
-{"name":"RoutinePilot","short_name":"RoutinePilot","start_url":"./","scope":"./","display":"standalone","background_color":"#111c29","theme_color":"#111c29","lang":"hu"}
+{
+  "name": "RoutinePilot",
+  "short_name": "RoutinePilot",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111c29",
+  "theme_color": "#111c29",
+  "lang": "hu",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
