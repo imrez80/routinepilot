@@ -1,0 +1,5 @@
+# RoutinePilot 0.1
+Build nélküli statikus webapp. A repository statikus fájljai közvetlenül hosztolhatók GitHub Pages-en vagy más HTTP(S) tárhelyen. Helyben: `python3 -m http.server 8000`.
+A catalog.json a teljes rutinkatalógus (schema_version: 1). A szerkesztő helyi mentést, JSON importot/exportot, távoli katalógus letöltést és opcionális GitHub Contents API feltöltést kínál. A token nem tárolódik. GitHub Pages esetén a megfelelő branch/path szolgálja ki a katalógust; a távoli URL-nek böngészőből olvashatónak kell lennie (CORS).
+A player minden időzítést helyben, abszolút lejárati idő alapján kezel, szünettel és 30 másodperces bővítéssel. A lejárat nem léptet automatikusan, kivéve az advance:auto beállítást. Service worker gyorsítótárazza az appot az offline használathoz (HTTPS vagy localhost). A hanghoz később a routinepilot:signal CustomEvent step/expired/finished eseményeihez lehet felolvasást vagy hangjelzést kapcsolni. Jelen verzió néma.
+Fully Kioskban a publikált URL-t kell beállítani Start URL-ként; a kioszkot a böngésző saját beállításaiban kell konfigurálni. A webapp maga nem zárolja az operációs rendszert.
