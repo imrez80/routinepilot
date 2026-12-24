@@ -12,7 +12,7 @@
     },
     {
       "title": "Vedd fel a pizsamádat",
-      "duration": 120,
+      "duration": 60,
       "icon": "👕",
       "advance": "manual"
     },
@@ -24,7 +24,7 @@
     },
     {
       "title": "Készítsd elő a holnapi táskádat",
-      "duration": 180,
+      "duration": 120,
       "icon": "🎒",
       "advance": "manual"
     }
