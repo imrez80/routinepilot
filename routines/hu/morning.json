@@ -6,13 +6,13 @@
   "steps": [
     {
       "title": "Öltözz fel",
-      "duration": 180,
+      "duration": 150,
       "icon": "👕",
       "advance": "manual"
     },
     {
       "title": "Reggelizz a saját tempódban",
-      "duration": 900,
+      "duration": 300,
       "icon": "🥣",
       "advance": "manual"
     },

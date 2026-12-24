@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+- A magyar és francia mintarutinok időtartamainak finomhangolása.
+- A szabad időzítő és a 30 mp-es minijátékok változatlanok.
+
 ## 0.5.0
 - Hat választható minijáték, közös pontbeváltás és határidő.
 - JSON-ban konfigurálható játékidő (30 mp), offline támogatás.

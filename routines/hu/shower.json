@@ -12,7 +12,7 @@
     },
     {
       "title": "Engedd meg a vizet",
-      "duration": 30,
+      "duration": 10,
       "icon": "🚿",
       "advance": "manual"
     },
@@ -24,7 +24,7 @@
     },
     {
       "title": "Szappanozd be magad",
-      "duration": 90,
+      "duration": 60,
       "icon": "🧼",
       "advance": "manual"
     },
@@ -36,7 +36,7 @@
     },
     {
       "title": "Zárd el a vizet",
-      "duration": 20,
+      "duration": 10,
       "icon": "💧",
       "advance": "manual"
     },
@@ -54,7 +54,7 @@
     },
     {
       "title": "Moss fogat",
-      "duration": 120,
+      "duration": 90,
       "icon": "🪥",
       "advance": "manual"
     }

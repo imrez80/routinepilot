@@ -5,8 +5,8 @@
   "icon": "🍽️",
   "steps": [
     {
-      "title": "Egy perc nyugodtan az asztalnál",
-      "duration": 60,
+      "title": "Másfél perc nyugodtan az asztalnál",
+      "duration": 90,
       "icon": "🍽️",
       "advance": "manual"
     }
