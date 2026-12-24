@@ -24,4 +24,4 @@ Fully Kioskban a publikált URL legyen a Start URL; a kioszkot a böngésző saj
 `node tests/smoke.cjs` (függőségmentes logikai smoke test)
 
 ### Játékok
-Hat offline minijáték, egy pontért egy menet. A játékidő a `games/config.json` `duration` mezőjében másodpercben állítható (alapérték 120). A pont levonása indításkor történik, a lejárat vagy kilépés visszavisz a rutinokhoz.
+Hat offline minijáték, egy pontért egy menet. A játékidő a `games/config.json` `duration` mezőjében másodpercben állítható (alapérték 30). A pont levonása indításkor történik, a lejárat vagy kilépés visszavisz a rutinokhoz.
