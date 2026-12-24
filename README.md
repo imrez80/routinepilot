@@ -1,4 +1,4 @@
-# RoutinePilot 0.3.0
+# RoutinePilot 0.4.0
 Visual routine assistant / Vizuális rutinasszisztens / Assistant de routines visuel.
 
 Statikus webapp, nincs build és nincs szerveroldali alkalmazás. Magyar és francia felület; a nyelv és a saját katalógus nyelvenként helyben tárolódik. Nincs telemetria.
@@ -15,8 +15,8 @@ A GitHub Pages beállításban a main branch és a /(root) kiválasztása publik
 - `locales/`: felületi fordítások.
 - A rutinszerkesztő önálló, egyesített v1 katalógust importál/exportál, amely távoli forrásként is használható. A beépített indexben szereplő külön fájlokat a GitHubban lehet szerkeszteni. A saját katalógus módosításai nyelvenként külön tárolódnak, nem fordulnak le automatikusan.
 - A GitHub-feltöltő az aktuális nyelv egyesített katalógusát tölti fel a megadott útvonalra; az indexet nem írja át.
-- A lejárat nem léptet automatikusan, kivéve az advance:auto beállítást. Helyi időzítés, szünet és +30 másodperc.
-- A service worker gyorsítótárazza az appot HTTPS vagy localhost alatt. A hangbeállításokban külön kapcsolható a helyi HU/FR felolvasás és az utolsó három másodperc hangjelzése. Alapból néma; a hangerő és a kapcsolók helyben tárolódnak. Felolvasáshoz telepített helyi böngészőhang szükséges; távoli hangot nem használunk.
+- A lejárat nem léptet automatikusan, kivéve az advance:auto beállítást. Helyi időzítés, szünet és rutinonként legfeljebb három +30 másodperces hosszabbítás. Minden befejezett rutin egy helyben tárolt pontot ér; játék még nincs.
+- A service worker gyorsítótárazza az appot HTTPS vagy localhost alatt. A hangbeállításokban külön kapcsolható a helyi HU/FR felolvasás és az utolsó tíz másodperc hangjelzése. Alapból néma; a hangerő és a kapcsolók helyben tárolódnak. Felolvasáshoz telepített helyi böngészőhang szükséges; távoli hangot nem használunk.
 
 Fully Kioskban a publikált URL legyen a Start URL; a kioszkot a böngésző saját beállításaiban kell konfigurálni.
 
