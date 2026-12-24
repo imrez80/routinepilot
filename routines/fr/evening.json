@@ -12,7 +12,7 @@
     },
     {
       "title": "Mets ton pyjama",
-      "duration": 120,
+      "duration": 60,
       "icon": "👕",
       "advance": "manual"
     },
@@ -24,7 +24,7 @@
     },
     {
       "title": "Prépare ton sac pour demain",
-      "duration": 180,
+      "duration": 120,
       "icon": "🎒",
       "advance": "manual"
     }
