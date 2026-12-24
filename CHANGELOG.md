@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+- Rutinonként három hosszabbítás, felhasználási számláló.
+- Egy pont minden befejezett rutinért, helyi egyenleg.
+- Hangjelzés az utolsó tíz másodpercben.
+
 ## 0.3.0
 - Opcionális helyi HU/FR felolvasás, hangjelzés, hangerő és hangteszt.
 - Az új részfeladat létrehozásának közös függvénye.
