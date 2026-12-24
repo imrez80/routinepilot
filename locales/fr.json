@@ -95,5 +95,11 @@
   "Helyi időzítés": "Minuteur local",
   "RoutinePilot kezdőlap": "Accueil RoutinePilot",
   "Érvénytelen rutinindex.": "Index de routines invalide.",
-  "Nyelvválasztás": "Langue"
+  "Nyelvválasztás": "Langue",
+  "Hangbeállítások": "Réglages audio",
+  "Hangjelzés": "Signal sonore",
+  "Felolvasás": "Lecture vocale",
+  "Hangerő": "Volume",
+  "Hang tesztelése": "Tester le son",
+  "Nincs helyi hang ehhez a nyelvhez.": "Aucune voix locale pour cette langue."
 }
