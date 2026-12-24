@@ -2,6 +2,7 @@
 window.rpAudio=(()=>{
  const settings={speech:false,beep:false,volume:0.7,...get('audio',{})};
  const synth=window.speechSynthesis;
+ const localVoice=()=>synth?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith(lang));
  let context, tone;
  function stop(){
   synth?.cancel();
@@ -16,7 +17,7 @@ window.rpAudio=(()=>{
   synth.cancel();
   const utterance=new SpeechSynthesisUtterance(text);
   utterance.lang=lang==='fr'?'fr-FR':'hu-HU';
-  const voice=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith(lang));
+  const voice=localVoice();
   if(!voice)return; // Never send routine titles to a remote voice.
   utterance.voice=voice;utterance.volume=settings.volume;synth.speak(utterance);
  }
@@ -52,7 +53,7 @@ window.rpAudio=(()=>{
   };
   $('#audio-test').onclick=()=>{
    unlock();beep();speak(tr('Megcsináltad!'));
-   $('#audio-status').textContent=settings.speech&&!synth?.getVoices().some(v=>v.localService&&v.lang.toLowerCase().startsWith(lang))?tr('Nincs helyi hang ehhez a nyelvhez.'):'';
+   $('#audio-status').textContent=settings.speech&&!localVoice()?tr('Nincs helyi hang ehhez a nyelvhez.'):'';
   };
  }
  return {init};
