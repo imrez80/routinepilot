@@ -1,4 +1,4 @@
-# RoutinePilot 0.6.0
+# RoutinePilot 0.7.0
 Visual routine assistant / Vizuális rutinasszisztens / Assistant de routines visuel.
 
 Statikus webapp, nincs build és nincs szerveroldali alkalmazás. Magyar és francia felület; a nyelv és a saját katalógus nyelvenként helyben tárolódik. Nincs telemetria.
@@ -7,7 +7,7 @@ Statikus webapp, nincs build és nincs szerveroldali alkalmazás. Magyar és fra
 ```sh
 python3 -m http.server 8000
 ```
-A GitHub Pages beállításban a main branch és a /(root) kiválasztása publikálja a webappot.
+A GitHub Pages forrása GitHub Actions. Androidon a böngésző telepítési vagy kezdőképernyőhöz adási menüjével használható standalone módban; az első online betöltés szükséges az offline cache-hez.
 
 ## Rutinok
 - `routines/index.json`: nyelvenkénti rutinfájlok listája.
