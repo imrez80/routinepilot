@@ -12,7 +12,7 @@
     },
     {
       "title": "Ouvre l’eau",
-      "duration": 30,
+      "duration": 10,
       "icon": "🚿",
       "advance": "manual"
     },
@@ -24,7 +24,7 @@
     },
     {
       "title": "Savonne-toi",
-      "duration": 90,
+      "duration": 60,
       "icon": "🧼",
       "advance": "manual"
     },
@@ -36,7 +36,7 @@
     },
     {
       "title": "Ferme l’eau",
-      "duration": 20,
+      "duration": 10,
       "icon": "💧",
       "advance": "manual"
     },
@@ -54,7 +54,7 @@
     },
     {
       "title": "Brosse-toi les dents",
-      "duration": 120,
+      "duration": 90,
       "icon": "🪥",
       "advance": "manual"
     }
