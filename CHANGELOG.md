@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- Opcionális helyi HU/FR felolvasás, hangjelzés, hangerő és hangteszt.
+- Az új részfeladat létrehozásának közös függvénye.
+- Offline cache frissítése.
+
 ## 0.2.0
 - Magyar/francia nyelvválasztó, megjegyzett nyelv.
 - Magyar és francia mintarutinok, nyelvenkénti külön JSON-fájlok és index.
