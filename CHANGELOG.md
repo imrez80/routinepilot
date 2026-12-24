@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+- Rutinszerkesztő: perc/másodperc, összidő, előnézet, sorrend és duplikálás.
+- Egyedi rutin JSON import/export és GitHub-feltöltés.
+- Opcionális HU/FR időzítésszinkron azonos rutinazonosító és lépéssorrend esetén, helyi katalógusokhoz.
+- Ismert korlátozás: Android Edge offline hidegindítás nem igazolt.
+
 ## 0.7.0
 - PWA ikon, maskable manifest és mobil safe-area finomhangolás.
 - Offline fallback az aktuális service worker cache-re korlátozva.
