@@ -1,4 +1,4 @@
-# RoutinePilot 0.4.0
+# RoutinePilot 0.5.0
 Visual routine assistant / Vizuális rutinasszisztens / Assistant de routines visuel.
 
 Statikus webapp, nincs build és nincs szerveroldali alkalmazás. Magyar és francia felület; a nyelv és a saját katalógus nyelvenként helyben tárolódik. Nincs telemetria.
@@ -22,3 +22,6 @@ Fully Kioskban a publikált URL legyen a Start URL; a kioszkot a böngésző saj
 
 ## Teszt
 `node tests/smoke.cjs` (függőségmentes logikai smoke test)
+
+### Játékok
+Hat offline minijáték, egy pontért egy menet. A játékidő a `games/config.json` `duration` mezőjében másodpercben állítható (alapérték 120). A pont levonása indításkor történik, a lejárat vagy kilépés visszavisz a rutinokhoz.
