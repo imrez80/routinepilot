@@ -39,5 +39,8 @@ async function run(lang){
  assert.equal(storage.get('rp-points'),'1');
  vm.runInContext('home();editor()',ctx);
  assert.match(document.querySelector('#app').innerHTML,lang==='fr'?/Éditeur de routines/:/Rutinszerkesztő/);
+ assert.match(document.querySelector('#app').innerHTML,/id="syncTiming"/);
+ assert.equal(vm.runInContext(`(()=>{const a=clone(catalog[0]),b=clone(a);b.steps[0].title='other language';a.steps[0].duration=77;syncTiming(a,[b]);return b.steps[0].duration===77&&b.steps[0].title==='other language'})()`,ctx),true);
+ assert.throws(()=>vm.runInContext('syncTiming(catalog[0],[])',ctx));
 }
 (async()=>{for(const lang of ['hu','fr'])await run(lang);console.log('PASS: HU/FR catalog, start, next, pause/resume, editor rendering')})().catch(e=>{console.error(e);process.exitCode=1});
