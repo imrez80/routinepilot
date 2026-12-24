@@ -1,0 +1,59 @@
+name: Pages and PR previews
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  pages: write
+  id-token: write
+concurrency:
+  group: routinepilot-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Assemble static site and same-repository previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/site/previews"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
+          rm -rf "$RUNNER_TEMP/site/.github" "$RUNNER_TEMP/site/tests"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[] | select(.head.repo.full_name == .base.repo.full_name) | [.number,.head.sha] | @tsv' |
+          while IFS="$(printf '\t')" read -r number sha; do
+            case "$number" in *[!0-9]*|'') exit 1;; esac
+            git fetch --no-tags origin "refs/pull/$number/head"
+            dir="$RUNNER_TEMP/site/previews/pr-$number"
+            mkdir -p "$dir"
+            git archive "$sha" | tar -x -C "$dir"
+            rm -rf "$dir/.github" "$dir/tests"
+            # Namespace storage and cache in the deployed copy, not the source.
+            sed -i "s/'rp-'/'rp-preview-$number-'/g" "$dir/app.js"
+            sed -i "s/routinepilot-/routinepilot-preview-$number-/g" "$dir/sw.js"
+            # Preview must not delete production caches; production must not delete preview caches.
+            sed -i "s/k.startsWith('routinepilot-')/k.startsWith('routinepilot-')\&\&!k.startsWith('routinepilot-preview-')/" "$RUNNER_TEMP/site/sw.js"
+          done
+          touch "$RUNNER_TEMP/site/.nojekyll"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
