@@ -110,5 +110,19 @@
   "Éhes szörnyecske": "Petit monstre affamé",
   "Memóriajáték": "Jeu de mémoire",
   "Ugráló pingvin": "Pingouin sauteur",
-  "Bolondos állatok": "Animaux rigolos"
+  "Bolondos állatok": "Animaux rigolos",
+  "A másik nyelv rutinja nem egyezik.": "La routine dans l’autre langue ne correspond pas.",
+  "Duplikálás": "Dupliquer",
+  "Idő (perc / mp)": "Durée (min / s)",
+  "Perc": "Minutes",
+  "Másodperc": "Secondes",
+  "Előnézet": "Aperçu",
+  "Időzítés mentése mindkét nyelven": "Enregistrer les durées dans les deux langues",
+  "Rutin JSON letöltése": "Télécharger la routine JSON",
+  "Csak a kiválasztott rutin": "Routine sélectionnée uniquement",
+  "Teljes idő": "Durée totale",
+  "Importálod ezt a rutint?": "Importer cette routine ?",
+  "Szinkronizálás csak helyi katalógusoknál.": "Synchronisation réservée aux catalogues locaux.",
+  "A lépések sorrendje mindkét nyelven azonos?": "Les étapes sont-elles dans le même ordre dans les deux langues ?",
+  "Időzítés mindkét nyelven mentve.": "Durées enregistrées dans les deux langues."
 }
