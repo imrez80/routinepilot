@@ -23,9 +23,9 @@ window.rpAudio=(()=>{
   const utterance=new SpeechSynthesisUtterance(text);
   utterance.lang=lang==='fr'?'fr-FR':'hu-HU';
   const voice=localVoice();
-  if(!voice){status(tr('Nincs helyi hang ehhez a nyelvhez.'));return}
-  utterance.voice=voice;utterance.volume=settings.volume;
-  utterance.onstart=()=>status(voice.name);
+  if(voice)utterance.voice=voice;
+  utterance.volume=settings.volume;
+  utterance.onstart=()=>status(voice?.name||'TTS · '+utterance.lang);
   utterance.onerror=e=>status('TTS: '+e.error);
   synth.speak(utterance);
  }
@@ -59,7 +59,7 @@ window.rpAudio=(()=>{
    settings[key]=key==='volume'?Number(e.target.value):e.target.checked;
    put('audio',settings);stop();unlock();
   };
-  synth?.addEventListener?.('voiceschanged',()=>{if(settings.speech&&!nativeTTS())status(localVoice()?.name||tr('Nincs helyi hang ehhez a nyelvhez.'))});
+  synth?.addEventListener?.('voiceschanged',()=>{if(settings.speech&&!nativeTTS())status(localVoice()?.name||'TTS · '+lang.toUpperCase())});
   $('#audio-test').onclick=()=>{
    unlock();beep();speak(tr('Megcsináltad!'));
 
