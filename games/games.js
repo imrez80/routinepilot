@@ -29,7 +29,7 @@ window.rpGames=(()=>{
  function tiles(n,fn){board().className='game-grid';board().replaceChildren(...Array.from({length:n},(_,i)=>button('·',b=>fn(b,i))));return [...board().children]}
  function moles(){
   let target=-1,score=0;const cells=tiles(9,(_,i)=>{if(i===target){score++;move()}});
-  const move=()=>{cells.forEach(b=>b.textContent='🕳️');target=(target+1+Math.floor(Math.random()*8))%9;cells[target].textContent='🐹';$('#gameScore').textContent='⭐ '+score};
+  const move=()=>{cells.forEach(b=>b.textContent='🕳️');target=target<0?Math.floor(Math.random()*9):(target+1+Math.floor(Math.random()*8))%9;cells[target].textContent='🐹';$('#gameScore').textContent='⭐ '+score};
   board().insertAdjacentHTML('beforebegin','<p id="gameScore"></p>');move();const id=setInterval(()=>{if(alive())move()},850);cleanup=()=>clearInterval(id);
  }
  function bubbles(){
