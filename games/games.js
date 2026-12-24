@@ -1,7 +1,7 @@
 'use strict';
 window.rpGames=(()=>{
  const games=[['🐹','Vakondvadászat'],['🫧','Buborékpukkasztás'],['👾','Éhes szörnyecske'],['🧩','Memóriajáték'],['🐧','Ugráló pingvin'],['🤪','Bolondos állatok']];
- let seconds=120,until=0,timer=null,cleanup=()=>{};
+ let seconds=30,until=0,timer=null,cleanup=()=>{};
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const button=(icon,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=icon;b.onclick=()=>{if(alive())fn(b)};return b};
