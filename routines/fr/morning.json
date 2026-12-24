@@ -6,13 +6,13 @@
   "steps": [
     {
       "title": "Habille-toi",
-      "duration": 180,
+      "duration": 150,
       "icon": "👕",
       "advance": "manual"
     },
     {
       "title": "Prends ton petit-déjeuner à ton rythme",
-      "duration": 900,
+      "duration": 300,
       "icon": "🥣",
       "advance": "manual"
     },
