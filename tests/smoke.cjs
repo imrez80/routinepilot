@@ -9,7 +9,8 @@ async function run(lang){
  const el=()=>({textContent:'',innerHTML:'',hidden:false,style:{setProperty(){}},classList:{add(){},remove(){},toggle(){}},querySelectorAll(){return []}});
  const elements=new Map();
  const document={documentElement:{},body:el(),querySelector(s){if(!elements.has(s))elements.set(s,el());return elements.get(s)},addEventListener(){}};
- const box={document,navigator:{},window:{dispatchEvent(){}},CustomEvent:class{},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},location:{href:'https://example.test/routinepilot/'},URL,fetch:async u=>{let file=new URL(u,'https://example.test/routinepilot/').pathname.slice('/routinepilot/'.length);return{ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'))}},setInterval:()=>1,clearInterval(){},confirm:()=>true};
+ const signals=[];
+ const box={document,navigator:{},window:{dispatchEvent(e){signals.push(e.detail)},addEventListener(){}},CustomEvent:class{constructor(type,options){this.detail=options.detail}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},location:{href:'https://example.test/routinepilot/'},URL,fetch:async u=>{let file=new URL(u,'https://example.test/routinepilot/').pathname.slice('/routinepilot/'.length);return{ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'))}},setInterval:()=>1,clearInterval(){},confirm:()=>true};
  const ctx=vm.createContext(box);
  vm.runInContext(source,ctx);
  await new Promise(resolve=>setImmediate(resolve));
@@ -20,6 +21,9 @@ async function run(lang){
  assert.match(document.querySelector('#app').innerHTML,lang==='fr'?/Déshabille-toi/:/Vetkőzz le/);
  vm.runInContext('next()',ctx);
  assert.equal(vm.runInContext('index',ctx),1);
+ assert.equal(signals.filter(s=>s.kind==='step').length,2);
+ vm.runInContext('remaining=4;deadline=Date.now()+3000;tick();tick()',ctx);
+ assert.deepEqual(signals.filter(s=>s.kind==='countdown').map(s=>s.step),[3]);
  assert.match(document.querySelector('#app').innerHTML,lang==='fr'?/Ouvre l’eau/:/Engedd meg a vizet/);
  vm.runInContext('toggle()',ctx);
  assert.equal(vm.runInContext('paused',ctx),true);
