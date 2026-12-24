@@ -1,0 +1,14 @@
+{
+  "id": "dinner",
+  "type": "challenge",
+  "title": "Nyugodt étkezés",
+  "icon": "🍽️",
+  "steps": [
+    {
+      "title": "Egy perc nyugodtan az asztalnál",
+      "duration": 60,
+      "icon": "🍽️",
+      "advance": "manual"
+    }
+  ]
+}

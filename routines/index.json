@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "languages": {
+    "hu": [
+      "hu/shower.json",
+      "hu/study.json",
+      "hu/dinner.json",
+      "hu/evening.json",
+      "hu/morning.json",
+      "hu/free.json"
+    ],
+    "fr": [
+      "fr/shower.json",
+      "fr/study.json",
+      "fr/dinner.json",
+      "fr/evening.json",
+      "fr/morning.json",
+      "fr/free.json"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "evening",
+  "type": "sequence",
+  "title": "Esti rutin",
+  "icon": "🌙",
+  "steps": [
+    {
+      "title": "Pakold el a játékaidat",
+      "duration": 180,
+      "icon": "🧸",
+      "advance": "manual"
+    },
+    {
+      "title": "Vedd fel a pizsamádat",
+      "duration": 120,
+      "icon": "👕",
+      "advance": "manual"
+    },
+    {
+      "title": "Moss fogat",
+      "duration": 120,
+      "icon": "🪥",
+      "advance": "manual"
+    },
+    {
+      "title": "Készítsd elő a holnapi táskádat",
+      "duration": 180,
+      "icon": "🎒",
+      "advance": "manual"
+    }
+  ]
+}

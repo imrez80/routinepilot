@@ -1,0 +1,14 @@
+{
+  "id": "dinner",
+  "type": "challenge",
+  "title": "Repas tranquille",
+  "icon": "🍽️",
+  "steps": [
+    {
+      "title": "Une minute tranquille à table",
+      "duration": 60,
+      "icon": "🍽️",
+      "advance": "manual"
+    }
+  ]
+}

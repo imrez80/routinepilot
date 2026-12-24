@@ -1,5 +1,24 @@
-# RoutinePilot 0.1
-Build nélküli statikus webapp. A repository statikus fájljai közvetlenül hosztolhatók GitHub Pages-en vagy más HTTP(S) tárhelyen. Helyben: `python3 -m http.server 8000`.
-A catalog.json a teljes rutinkatalógus (schema_version: 1). A szerkesztő helyi mentést, JSON importot/exportot, távoli katalógus letöltést és opcionális GitHub Contents API feltöltést kínál. A token nem tárolódik. GitHub Pages esetén a megfelelő branch/path szolgálja ki a katalógust; a távoli URL-nek böngészőből olvashatónak kell lennie (CORS).
-A player minden időzítést helyben, abszolút lejárati idő alapján kezel, szünettel és 30 másodperces bővítéssel. A lejárat nem léptet automatikusan, kivéve az advance:auto beállítást. Service worker gyorsítótárazza az appot az offline használathoz (HTTPS vagy localhost). A hanghoz később a routinepilot:signal CustomEvent step/expired/finished eseményeihez lehet felolvasást vagy hangjelzést kapcsolni. Jelen verzió néma.
-Fully Kioskban a publikált URL-t kell beállítani Start URL-ként; a kioszkot a böngésző saját beállításaiban kell konfigurálni. A webapp maga nem zárolja az operációs rendszert.
+# RoutinePilot 0.2.0
+Visual routine assistant / Vizuális rutinasszisztens / Assistant de routines visuel.
+
+Statikus webapp, nincs build és nincs szerveroldali alkalmazás. Magyar és francia felület; a nyelv és a saját katalógus nyelvenként helyben tárolódik. Nincs telemetria.
+
+## Futtatás
+```sh
+python3 -m http.server 8000
+```
+A GitHub Pages beállításban a main branch és a /(root) kiválasztása publikálja a webappot.
+
+## Rutinok
+- `routines/index.json`: nyelvenkénti rutinfájlok listája.
+- `routines/hu/`, `routines/fr/`: külön JSON minden rutinhoz.
+- `locales/`: felületi fordítások.
+- A rutinszerkesztő önálló, egyesített v1 katalógust importál/exportál, amely távoli forrásként is használható. A beépített indexben szereplő külön fájlokat a GitHubban lehet szerkeszteni. A saját katalógus módosításai nyelvenként külön tárolódnak, nem fordulnak le automatikusan.
+- A GitHub-feltöltő az aktuális nyelv egyesített katalógusát tölti fel a megadott útvonalra; az indexet nem írja át.
+- A lejárat nem léptet automatikusan, kivéve az advance:auto beállítást. Helyi időzítés, szünet és +30 másodperc.
+- A service worker gyorsítótárazza az appot HTTPS vagy localhost alatt. A hanghoz később a routinepilot:signal CustomEvent step/expired/finished eseményeihez lehet felolvasást vagy hangjelzést kapcsolni. Jelen verzió néma.
+
+Fully Kioskban a publikált URL legyen a Start URL; a kioszkot a böngésző saját beállításaiban kell konfigurálni.
+
+## Teszt
+`node tests/smoke.cjs` (függőségmentes logikai smoke test)
