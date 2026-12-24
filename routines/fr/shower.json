@@ -1,0 +1,62 @@
+{
+  "id": "shower",
+  "type": "sequence",
+  "title": "Douche",
+  "icon": "🚿",
+  "steps": [
+    {
+      "title": "Déshabille-toi",
+      "duration": 30,
+      "icon": "👕",
+      "advance": "manual"
+    },
+    {
+      "title": "Ouvre l’eau",
+      "duration": 30,
+      "icon": "🚿",
+      "advance": "manual"
+    },
+    {
+      "title": "Mouille-toi",
+      "duration": 30,
+      "icon": "💧",
+      "advance": "manual"
+    },
+    {
+      "title": "Savonne-toi",
+      "duration": 90,
+      "icon": "🧼",
+      "advance": "manual"
+    },
+    {
+      "title": "Rince-toi",
+      "duration": 90,
+      "icon": "🚿",
+      "advance": "manual"
+    },
+    {
+      "title": "Ferme l’eau",
+      "duration": 20,
+      "icon": "💧",
+      "advance": "manual"
+    },
+    {
+      "title": "Sèche-toi",
+      "duration": 90,
+      "icon": "🧺",
+      "advance": "manual"
+    },
+    {
+      "title": "Habille-toi",
+      "duration": 90,
+      "icon": "👕",
+      "advance": "manual"
+    },
+    {
+      "title": "Brosse-toi les dents",
+      "duration": 120,
+      "icon": "🪥",
+      "advance": "manual"
+    }
+  ]
+}

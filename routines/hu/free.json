@@ -1,0 +1,14 @@
+{
+  "id": "free",
+  "type": "countdown",
+  "title": "Szabad időzítő",
+  "icon": "⏱️",
+  "steps": [
+    {
+      "title": "Időzítő",
+      "duration": 300,
+      "icon": "⏱️",
+      "advance": "manual"
+    }
+  ]
+}

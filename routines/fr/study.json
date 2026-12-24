@@ -1,0 +1,21 @@
+{
+  "id": "study",
+  "type": "interval",
+  "title": "Devoirs et jeu",
+  "icon": "📚",
+  "repeat": 3,
+  "steps": [
+    {
+      "title": "Devoirs",
+      "duration": 300,
+      "icon": "📚",
+      "advance": "auto"
+    },
+    {
+      "title": "Jeu",
+      "duration": 300,
+      "icon": "🎮",
+      "advance": "auto"
+    }
+  ]
+}

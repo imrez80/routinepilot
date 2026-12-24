@@ -1,0 +1,32 @@
+{
+  "id": "evening",
+  "type": "sequence",
+  "title": "Routine du soir",
+  "icon": "🌙",
+  "steps": [
+    {
+      "title": "Range tes jouets",
+      "duration": 180,
+      "icon": "🧸",
+      "advance": "manual"
+    },
+    {
+      "title": "Mets ton pyjama",
+      "duration": 120,
+      "icon": "👕",
+      "advance": "manual"
+    },
+    {
+      "title": "Brosse-toi les dents",
+      "duration": 120,
+      "icon": "🪥",
+      "advance": "manual"
+    },
+    {
+      "title": "Prépare ton sac pour demain",
+      "duration": 180,
+      "icon": "🎒",
+      "advance": "manual"
+    }
+  ]
+}

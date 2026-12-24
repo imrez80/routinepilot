@@ -1,0 +1,21 @@
+{
+  "id": "study",
+  "type": "interval",
+  "title": "Tanulás és játék",
+  "icon": "📚",
+  "repeat": 3,
+  "steps": [
+    {
+      "title": "Tanulás",
+      "duration": 300,
+      "icon": "📚",
+      "advance": "auto"
+    },
+    {
+      "title": "Játék",
+      "duration": 300,
+      "icon": "🎮",
+      "advance": "auto"
+    }
+  ]
+}

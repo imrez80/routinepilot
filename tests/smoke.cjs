@@ -1,0 +1,31 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const root=path.resolve(__dirname,'..');
+const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
+async function run(lang){
+ const storage=new Map([['rp-language',JSON.stringify(lang)]]);
+ const el=()=>({textContent:'',innerHTML:'',hidden:false,style:{setProperty(){}},classList:{add(){},remove(){},toggle(){}},querySelectorAll(){return []}});
+ const elements=new Map();
+ const document={documentElement:{},body:el(),querySelector(s){if(!elements.has(s))elements.set(s,el());return elements.get(s)},addEventListener(){}};
+ const box={document,navigator:{},window:{dispatchEvent(){}},CustomEvent:class{},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},location:{href:'https://example.test/routinepilot/'},URL,fetch:async u=>{let file=new URL(u,'https://example.test/routinepilot/').pathname.slice('/routinepilot/'.length);return{ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'))}},setInterval:()=>1,clearInterval(){},confirm:()=>true};
+ const ctx=vm.createContext(box);
+ vm.runInContext(source,ctx);
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(document.documentElement.lang,lang);
+ assert.equal(vm.runInContext('catalog.length',ctx),6);
+ assert.match(document.querySelector('#app').innerHTML,lang==='fr'?/Que fait-on aujourd’hui/:/Mit csinálunk ma/);
+ vm.runInContext('start(catalog[0])',ctx);
+ assert.match(document.querySelector('#app').innerHTML,lang==='fr'?/Déshabille-toi/:/Vetkőzz le/);
+ vm.runInContext('next()',ctx);
+ assert.equal(vm.runInContext('index',ctx),1);
+ assert.match(document.querySelector('#app').innerHTML,lang==='fr'?/Ouvre l’eau/:/Engedd meg a vizet/);
+ vm.runInContext('toggle()',ctx);
+ assert.equal(vm.runInContext('paused',ctx),true);
+ vm.runInContext('toggle()',ctx);
+ assert.equal(vm.runInContext('paused',ctx),false);
+ vm.runInContext('home();editor()',ctx);
+ assert.match(document.querySelector('#app').innerHTML,lang==='fr'?/Éditeur de routines/:/Rutinszerkesztő/);
+}
+(async()=>{for(const lang of ['hu','fr'])await run(lang);console.log('PASS: HU/FR catalog, start, next, pause/resume, editor rendering')})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+- Magyar/francia nyelvválasztó, megjegyzett nyelv.
+- Magyar és francia mintarutinok, nyelvenkénti külön JSON-fájlok és index.
+- Nyelvenkénti helyi katalógus; a v0.1 egyesített JSON formátuma továbbra is támogatott.
+- Offline cache kiterjesztése mindkét nyelvre.
+- Függőségmentes logikai smoke test.
+
 ## 0.1.0 – 2026-12-24
 - Vizuális rutinlejátszó, lokális időzítés, manuális/automatikus léptetés.
 - Négy rutintípus, hat mintarutin, magyar felület.

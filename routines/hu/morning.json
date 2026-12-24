@@ -1,0 +1,32 @@
+{
+  "id": "morning",
+  "type": "sequence",
+  "title": "Reggeli rutin",
+  "icon": "☀️",
+  "steps": [
+    {
+      "title": "Öltözz fel",
+      "duration": 180,
+      "icon": "👕",
+      "advance": "manual"
+    },
+    {
+      "title": "Reggelizz a saját tempódban",
+      "duration": 900,
+      "icon": "🥣",
+      "advance": "manual"
+    },
+    {
+      "title": "Moss fogat",
+      "duration": 120,
+      "icon": "🪥",
+      "advance": "manual"
+    },
+    {
+      "title": "Készítsd össze a táskád",
+      "duration": 120,
+      "icon": "🎒",
+      "advance": "manual"
+    }
+  ]
+}

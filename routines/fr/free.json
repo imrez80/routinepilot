@@ -1,0 +1,14 @@
+{
+  "id": "free",
+  "type": "countdown",
+  "title": "Minuteur libre",
+  "icon": "⏱️",
+  "steps": [
+    {
+      "title": "Minuteur",
+      "duration": 300,
+      "icon": "⏱️",
+      "advance": "manual"
+    }
+  ]
+}

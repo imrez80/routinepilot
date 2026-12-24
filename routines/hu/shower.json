@@ -1,0 +1,62 @@
+{
+  "id": "shower",
+  "type": "sequence",
+  "title": "Zuhanyzás",
+  "icon": "🚿",
+  "steps": [
+    {
+      "title": "Vetkőzz le",
+      "duration": 30,
+      "icon": "👕",
+      "advance": "manual"
+    },
+    {
+      "title": "Engedd meg a vizet",
+      "duration": 30,
+      "icon": "🚿",
+      "advance": "manual"
+    },
+    {
+      "title": "Nedvesítsd be magad",
+      "duration": 30,
+      "icon": "💧",
+      "advance": "manual"
+    },
+    {
+      "title": "Szappanozd be magad",
+      "duration": 90,
+      "icon": "🧼",
+      "advance": "manual"
+    },
+    {
+      "title": "Öblítsd le magad",
+      "duration": 90,
+      "icon": "🚿",
+      "advance": "manual"
+    },
+    {
+      "title": "Zárd el a vizet",
+      "duration": 20,
+      "icon": "💧",
+      "advance": "manual"
+    },
+    {
+      "title": "Törölközz meg",
+      "duration": 90,
+      "icon": "🧺",
+      "advance": "manual"
+    },
+    {
+      "title": "Öltözz fel",
+      "duration": 90,
+      "icon": "👕",
+      "advance": "manual"
+    },
+    {
+      "title": "Moss fogat",
+      "duration": 120,
+      "icon": "🪥",
+      "advance": "manual"
+    }
+  ]
+}
