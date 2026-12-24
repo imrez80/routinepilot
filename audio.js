@@ -1,11 +1,14 @@
 'use strict';
 window.rpAudio=(()=>{
  const settings={speech:false,beep:false,volume:0.7,...get('audio',{})};
- const synth=window.speechSynthesis;
+ const synth=window.speechSynthesis, native=window.fully;
+ const nativeTTS=()=>typeof native?.textToSpeech==='function';
+ const status=text=>{const el=$('#audio-status');if(el)el.textContent=text};
  const localVoice=()=>synth?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith(lang));
  let context, tone;
  function stop(){
   synth?.cancel();
+  try{native?.stopTextToSpeech?.()}catch{}
   if(tone){try{tone.stop()}catch{}tone=null}
  }
  function unlock(){
@@ -13,13 +16,18 @@ window.rpAudio=(()=>{
   try{const Audio=window.AudioContext||window.webkitAudioContext;context??=new Audio();context.resume().catch(()=>{})}catch{}
  }
  function speak(text){
-  if(!settings.speech||!settings.volume||!synth||!window.SpeechSynthesisUtterance)return;
+  if(!settings.speech||!settings.volume)return;
+  if(nativeTTS()){try{native.textToSpeech(text,lang==='fr'?'fr_FR':'hu_HU');status('Fully Kiosk TTS · '+lang.toUpperCase());return}catch{}}
+  if(!synth||!window.SpeechSynthesisUtterance){status(tr('Nincs helyi hang ehhez a nyelvhez.'));return}
   synth.cancel();
   const utterance=new SpeechSynthesisUtterance(text);
   utterance.lang=lang==='fr'?'fr-FR':'hu-HU';
   const voice=localVoice();
-  if(!voice)return; // Never send routine titles to a remote voice.
-  utterance.voice=voice;utterance.volume=settings.volume;synth.speak(utterance);
+  if(!voice){status(tr('Nincs helyi hang ehhez a nyelvhez.'));return}
+  utterance.voice=voice;utterance.volume=settings.volume;
+  utterance.onstart=()=>status(voice.name);
+  utterance.onerror=e=>status('TTS: '+e.error);
+  synth.speak(utterance);
  }
  function beep(frequency=660){
   if(!settings.beep||!settings.volume||context?.state!=='running')return;
@@ -51,9 +59,10 @@ window.rpAudio=(()=>{
    settings[key]=key==='volume'?Number(e.target.value):e.target.checked;
    put('audio',settings);stop();unlock();
   };
+  synth?.addEventListener?.('voiceschanged',()=>{if(settings.speech&&!nativeTTS())status(localVoice()?.name||tr('Nincs helyi hang ehhez a nyelvhez.'))});
   $('#audio-test').onclick=()=>{
    unlock();beep();speak(tr('Megcsináltad!'));
-   $('#audio-status').textContent=settings.speech&&!localVoice()?tr('Nincs helyi hang ehhez a nyelvhez.'):'';
+
   };
  }
  return {init};
