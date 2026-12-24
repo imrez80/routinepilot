@@ -2,7 +2,7 @@
 
 ## 0.5.0
 - Hat választható minijáték, közös pontbeváltás és határidő.
-- JSON-ban konfigurálható játékidő (120 mp), offline támogatás.
+- JSON-ban konfigurálható játékidő (30 mp), offline támogatás.
 
 ## 0.4.0
 - Rutinonként három hosszabbítás, felhasználási számláló.
