@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+- PWA ikon, maskable manifest és mobil safe-area finomhangolás.
+- Offline fallback az aktuális service worker cache-re korlátozva.
+
 ## 0.6.0
 - A magyar és francia mintarutinok időtartamainak finomhangolása.
 - A szabad időzítő és a 30 mp-es minijátékok változatlanok.
