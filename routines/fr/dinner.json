@@ -5,8 +5,8 @@
   "icon": "🍽️",
   "steps": [
     {
-      "title": "Une minute tranquille à table",
-      "duration": 60,
+      "title": "Une minute et demie tranquille à table",
+      "duration": 90,
       "icon": "🍽️",
       "advance": "manual"
     }
