@@ -22,13 +22,21 @@ async function run(lang){
  vm.runInContext('next()',ctx);
  assert.equal(vm.runInContext('index',ctx),1);
  assert.equal(signals.filter(s=>s.kind==='step').length,2);
- vm.runInContext('remaining=4;deadline=Date.now()+3000;tick();tick()',ctx);
- assert.deepEqual(signals.filter(s=>s.kind==='countdown').map(s=>s.step),[3]);
+ vm.runInContext('remaining=11;deadline=Date.now()+10000;tick();tick()',ctx);
+ assert.deepEqual(signals.filter(s=>s.kind==='countdown').map(s=>s.step),[10]);
  assert.match(document.querySelector('#app').innerHTML,lang==='fr'?/Ouvre l’eau/:/Engedd meg a vizet/);
  vm.runInContext('toggle()',ctx);
  assert.equal(vm.runInContext('paused',ctx),true);
  vm.runInContext('toggle()',ctx);
  assert.equal(vm.runInContext('paused',ctx),false);
+ vm.runInContext('start(catalog[0]);$("#extra").onclick();next();$("#extra").onclick();$("#extra").onclick();$("#extra").onclick()',ctx);
+ assert.equal(vm.runInContext('extraUsed',ctx),3);
+ assert.equal(document.querySelector('#extra').disabled,true);
+ vm.runInContext('while(active)next()',ctx);
+ assert.equal(storage.get('rp-points'),'1');
+ vm.runInContext('start(catalog[0]);home()',ctx);
+ assert.equal(vm.runInContext('extraUsed',ctx),0);
+ assert.equal(storage.get('rp-points'),'1');
  vm.runInContext('home();editor()',ctx);
  assert.match(document.querySelector('#app').innerHTML,lang==='fr'?/Éditeur de routines/:/Rutinszerkesztő/);
 }
