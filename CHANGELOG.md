@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0
+- Öt minijáték új játékmenete és animációi; öt pár a memóriajátékban.
+- Vakondvadászat, 30 mp és egypontos belépő változatlan.
+
 ## 0.9.0
 - Opcionális kioszk mód, 7 másodperces admin feloldás, nagyobb érintési célok.
 - Wake Lock kioszk módban és képességdiagnosztika.
