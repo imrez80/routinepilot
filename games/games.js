@@ -32,46 +32,70 @@ window.rpGames=(()=>{
   const move=()=>{cells.forEach(b=>b.textContent='🕳️');target=target<0?Math.floor(Math.random()*9):(target+1+Math.floor(Math.random()*8))%9;cells[target].textContent='🐹';$('#gameScore').textContent='⭐ '+score};
   board().insertAdjacentHTML('beforebegin','<p id="gameScore"></p>');move();const id=setInterval(()=>{if(alive())move()},850);cleanup=()=>clearInterval(id);
  }
+ function scoreLabel(){board().insertAdjacentHTML('beforebegin','<p id="gameScore">⭐ 0</p>');let score=0;return ()=>{$('#gameScore').textContent='⭐ '+(++score)}}
  function bubbles(){
-  const icons=['🔴','🟠','🟡','🟢','🔵','🟣'];const cells=tiles(12,b=>{b.textContent=pick(['💥','🐸','🐱','🐥']);b.disabled=true;const id=setTimeout(()=>{pending.delete(id);if(alive()){b.textContent=pick(icons);b.disabled=false}},350);pending.add(id)});
-  const pending=new Set();cells.forEach(b=>b.textContent=pick(icons));cleanup=()=>pending.forEach(clearTimeout);
+  const score=scoreLabel(),colors=['#64caff','#ff83c8','#a6e77b','#ffd36b','#b9a2ff'];
+  board().className='bubble-field';
+  const pending=new Set();
+  function spawn(i){
+   const b=button('',()=>{if(b.disabled)return;b.disabled=true;b.classList.add('popped');score();const id=setTimeout(()=>{pending.delete(id);if(alive()){b.remove();spawn(i)}},180);pending.add(id)});
+   b.className='bubble';b.setAttribute('aria-label',tr('Buborékpukkasztás'));
+   b.style.setProperty('--bubble',pick(colors));b.style.left=(i%3*33+3+Math.random()*5)+'%';b.style.top=(Math.floor(i/3)*33+3+Math.random()*5)+'%';b.style.animationDelay=(-Math.random()*2)+'s';board().append(b);
+  }
+  for(let i=0;i<9;i++)spawn(i);
+  cleanup=()=>pending.forEach(clearTimeout);
  }
  function monster(){
-  board().innerHTML='<div class="game-face" id="creature">👾</div><div class="game-grid" id="food"></div>';
-  $('#food').append(...['🍎','🍌','🍓','🥦','🍋','🍉'].map(x=>button(x,()=>{$('#creature').textContent=pick(['😋','🤪','😍','😝','😂'])+' '+x})));
+  const score=scoreLabel(),foods=['🍎','🍌','🍓','🥦','🍋','🍉'];let wanted=pick(foods),pending,locked=false;
+  board().innerHTML='<div class="monster-scene"><span id="creature">👾</span><span id="wanted"></span></div><div class="game-grid" id="food"></div>';
+  const request=()=>$('#wanted').textContent=wanted;request();
+  $('#food').append(...foods.map(x=>button(x,b=>{
+   if(locked)return;locked=true;const correct=x===wanted;
+   $('#creature').textContent=correct?'😋':'🤔';b.classList.add(correct?'hit':'try-again');
+   if(correct)score();
+   pending=setTimeout(()=>{if(!alive())return;b.classList.remove('hit','try-again');$('#creature').textContent='👾';if(correct)wanted=pick(foods.filter(y=>y!==wanted));request();locked=false},correct?300:220);
+  })));
+  cleanup=()=>clearTimeout(pending);
  }
  function memory(){
-  let first=null,locked=false,matched=0,pending;
+  let first=null,locked=false,matched=0,pending;const score=scoreLabel();
   function round(){
    first=null;locked=false;matched=0;
-   const values=shuffle(['🐶','🐱','🐸','🐼'].flatMap(x=>[x,x]));
-   tiles(8,(b,i)=>{
+   const values=shuffle(['🐶','🐱','🐸','🐼','🦊'].flatMap(x=>[x,x]));
+   tiles(10,(b,i)=>{
     if(locked||b.disabled||first?.i===i)return;
-    b.textContent=values[i];
+    b.textContent=values[i];b.classList.add('revealed');
     if(!first){first={b,i};return}
     const a=first;first=null;
-    if(values[a.i]===values[i]){a.b.disabled=b.disabled=true;if(++matched===4){locked=true;pending=setTimeout(()=>{if(alive())round()},650)}}
-    else{locked=true;pending=setTimeout(()=>{if(alive()){a.b.textContent=b.textContent='❓';locked=false}},650)}
-   }).forEach(b=>b.textContent='❓');
+    if(values[a.i]===values[i]){a.b.disabled=b.disabled=true;a.b.classList.add('hit');b.classList.add('hit');score();if(++matched===5){locked=true;pending=setTimeout(()=>{if(alive())round()},450)}}
+    else{locked=true;pending=setTimeout(()=>{if(alive()){a.b.textContent=b.textContent='❓';a.b.classList.remove('revealed');b.classList.remove('revealed');locked=false}},450)}
+   }).forEach(b=>b.textContent='❓');board().classList.add('memory-grid');
   }
   round();cleanup=()=>clearTimeout(pending);
  }
  function penguin(){
-  board().innerHTML='<div class="penguin-track"><span id="penguin">🐧</span><span id="ice">🧊</span></div><p id="gameScore">⭐ 0</p>';
-  let jumpUntil=0,position=100,score=0;
-  board().append(button('🐧 ↑',()=>{if(Date.now()>=jumpUntil)jumpUntil=Date.now()+700}));
-  const id=setInterval(()=>{
+  const score=scoreLabel();board().innerHTML='<button class="penguin-track" id="track" aria-label="'+esc(tr('Ugráló pingvin'))+'"><span id="penguin">🐧</span><span id="ice">🧊</span></button>';
+  const track=$('#track'),p=$('#penguin'),ice=$('#ice');let jump=0,position=1,last=performance.now(),frame,passed=false,hit=false;
+  track.onclick=()=>{if(alive()&&!jump)jump=performance.now()};
+  function animate(now){
    if(!alive())return;
-   const jumping=Date.now()<jumpUntil;$('#penguin').style.bottom=jumping?'65%':'5%';
-   position-=3;if(position<12){if(jumping)score++;position=100;$('#gameScore').textContent='⭐ '+score}
-   $('#ice').style.left=position+'%';
-  },45);cleanup=()=>clearInterval(id);
+   const dt=Math.min(.05,(now-last)/1000);last=now;position-=dt*.48;
+   let y=0;if(jump){const t=(now-jump)/850;if(t>=1)jump=0;else y=4*t*(1-t)*105}
+   p.style.transform='translateY('+(-y)+'px)';ice.style.left=(position*100)+'%';
+   const a=p.getBoundingClientRect(),b=ice.getBoundingClientRect();
+   if(!hit&&a.left+8<b.right-8&&a.right-8>b.left+8&&a.bottom-8>b.top+8&&a.top+8<b.bottom-8){hit=true;p.classList.add('try-again')}
+   if(!passed&&b.right<a.left){passed=true;if(!hit)score()}
+   if(position<-.18){position=1;passed=hit=false;p.classList.remove('try-again')}
+   frame=requestAnimationFrame(animate);
+  }
+  frame=requestAnimationFrame(animate);cleanup=()=>cancelAnimationFrame(frame);
  }
  function faces(){
-  let animal='🐱',hat='🎩',glasses='🕶️';board().innerHTML='<div class="game-face" id="funFace"></div><div class="game-grid" id="faceTools"></div>';
-  const draw=()=>$('#funFace').textContent=hat+' '+animal+' '+glasses;
-  const choices=[['🐱','🐶','🐸','🐻'],['🎩','👑','🧢','🎀'],['🕶️','👓','🥸','🤡']];
-  choices.forEach((group,i)=>group.forEach(x=>$('#faceTools').append(button(x,()=>{if(i===0)animal=x;if(i===1)hat=x;if(i===2)glasses=x;draw()}))));draw();
+  const choices=[['🐱','🐶','🐸','🐻'],['🎩','👑','🧢','🎀'],['🕶️','👓','🥸','🤡']];let selected=choices.map(pick);
+  board().innerHTML='<div class="face-stage"><span id="animal"></span><span id="hat"></span><span id="glasses"></span></div><div id="faceTools"></div>';
+  const draw=()=>{['animal','hat','glasses'].forEach((id,i)=>$('#'+id).textContent=selected[i]);const stage=board().querySelector('.face-stage');stage.classList.remove('face-bounce');void stage.offsetWidth;stage.classList.add('face-bounce')};
+  choices.forEach((group,i)=>{const row=document.createElement('div');row.className='face-row';group.forEach(x=>row.append(button(x,()=>{selected[i]=x;draw()})));$('#faceTools').append(row)});
+  $('#faceTools').append(button('🎲',()=>{selected=choices.map(pick);draw()}));draw();
  }
  return {init,menu,stop};
 })();
