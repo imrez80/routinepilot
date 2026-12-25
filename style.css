@@ -26,3 +26,36 @@
 .kiosk .brand{touch-action:none;user-select:none;-webkit-touch-callout:none}
 .kiosk button{min-height:48px;touch-action:manipulation}
 .kiosk .tile{min-height:100px}
+
+/* Reward games */
+#gameBoard{touch-action:manipulation}
+#gameScore{margin:4px 0 8px;font-size:22px}
+#gameBoard .game-grid button,#gameBoard.game-grid button{min-height:44px}
+.bubble-field{position:relative;height:clamp(210px,48dvh,420px);overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#193a59,#14243b)}
+.bubble-field .bubble{position:absolute;width:24%;height:26%;min-height:0;border-radius:50%;border:2px solid #ffffff80;background:radial-gradient(circle at 30% 25%,#fff 0%,var(--bubble) 25%,var(--bubble) 65%,#ffffff44 100%);box-shadow:inset 0 0 12px #fff5;animation:bubble-drift 2s ease-in-out infinite alternate;padding:0}
+@keyframes bubble-drift{from{transform:translate(-5%,-5%)}to{transform:translate(8%,12%)}}
+.bubble-field .popped{animation:bubble-pop .18s forwards}
+@keyframes bubble-pop{to{transform:scale(1.35);opacity:0}}
+.monster-scene{display:flex;align-items:center;justify-content:center;gap:12px;height:clamp(90px,22dvh,160px);font-size:clamp(48px,12vw,88px)}
+#wanted{background:#fff;border-radius:20px;padding:8px;font-size:.65em}
+#food button{aspect-ratio:1.6}
+#gameBoard.memory-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#gameBoard.memory-grid button{font-size:clamp(20px,7vw,42px);padding:4px;aspect-ratio:.8}
+#gameBoard button.hit{background:#397c57;opacity:1}
+.revealed{animation:card-flip .15s ease-out}
+@keyframes card-flip{from{transform:scaleX(.2)}to{transform:scaleX(1)}}
+.try-again{animation:game-wiggle .22s ease-in-out}
+@keyframes game-wiggle{50%{opacity:.45}}
+button.penguin-track{display:block;width:100%;height:clamp(190px,42dvh,300px);padding:0;background:linear-gradient(#b8e4ff 75%,#f2fbff 75%);touch-action:manipulation}
+.penguin-track span{pointer-events:none;line-height:1.2}
+#penguin{transition:none}
+.face-stage{position:relative;height:clamp(130px,30dvh,220px);display:grid;place-items:center}
+.face-stage span{position:absolute;line-height:1;pointer-events:none}
+#animal{font-size:clamp(84px,24vw,140px)}
+#hat{font-size:clamp(48px,14vw,80px);transform:translateY(-65%)}
+#glasses{font-size:clamp(48px,14vw,80px);transform:translateY(-5%)}
+.face-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.face-row button,#faceTools>button{font-size:clamp(24px,7vw,38px);padding:4px;min-height:44px}
+#faceTools>button{width:100%}
+.face-bounce{animation:face-bounce .25s ease-out}
+@keyframes face-bounce{50%{transform:scale(1.06)}}
