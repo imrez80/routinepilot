@@ -11,7 +11,7 @@ window.rpGames=(()=>{
  async function init(){try{const r=await fetch('games/config.json');if(!r.ok)return;const c=await r.json();if(Number.isInteger(c.duration)&&c.duration>0&&c.duration<=3600)seconds=c.duration}catch{}}
  function menu(){
   if(points<1)return;
-  stop();adminNav.hidden=true;$('#language').hidden=true;$('#audioSettings').hidden=true;
+  stop();adminNav.hidden=true;$('#language').hidden=true;$('#audioSettings').hidden=true;$('#kioskSettings').hidden=true;
   app.innerHTML='<button id="gameExit" class="quiet">'+esc(tr('Vissza'))+'</button><h1>'+esc(tr('Válassz játékot!'))+'</h1><p>⭐ 1 '+esc(tr('pont'))+' · '+duration(seconds)+'</p><div class="game-grid">'+games.map(([icon,name],i)=>'<button data-game="'+i+'"><span>'+icon+'</span>'+esc(tr(name))+'</button>').join('')+'</div>';
   $('#gameExit').onclick=home;app.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>start(+b.dataset.game));
  }
