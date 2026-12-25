@@ -1,4 +1,4 @@
-# RoutinePilot 0.7.0
+# RoutinePilot 0.8.0
 Visual routine assistant / Vizuális rutinasszisztens / Assistant de routines visuel.
 
 Statikus webapp, nincs build és nincs szerveroldali alkalmazás. Magyar és francia felület; a nyelv és a saját katalógus nyelvenként helyben tárolódik. Nincs telemetria.
