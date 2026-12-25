@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+- Opcionális kioszk mód, 7 másodperces admin feloldás, nagyobb érintési célok.
+- Wake Lock kioszk módban és képességdiagnosztika.
+
 ## 0.8.0
 - Rutinszerkesztő: perc/másodperc, összidő, előnézet, sorrend és duplikálás.
 - Egyedi rutin JSON import/export és GitHub-feltöltés.
