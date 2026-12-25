@@ -124,5 +124,8 @@
   "Importálod ezt a rutint?": "Importer cette routine ?",
   "Szinkronizálás csak helyi katalógusoknál.": "Synchronisation réservée aux catalogues locaux.",
   "A lépések sorrendje mindkét nyelven azonos?": "Les étapes sont-elles dans le même ordre dans les deux langues ?",
-  "Időzítés mindkét nyelven mentve.": "Durées enregistrées dans les deux langues."
+  "Időzítés mindkét nyelven mentve.": "Durées enregistrées dans les deux langues.",
+  "Kioszkbeállítások": "Réglages du kiosque",
+  "Kioszk mód": "Mode kiosque",
+  "Adminisztráció lezárása": "Verrouiller l’administration"
 }
