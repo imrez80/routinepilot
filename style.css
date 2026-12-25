@@ -21,3 +21,8 @@
 .tile,.actions button,.next{overflow-wrap:anywhere;min-width:0}
 @media(max-width:390px){.shell{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.grid{gap:8px}.tile{min-height:130px;padding:12px}.header-actions select{padding:6px}.brand{gap:3px}.logo{margin-right:0}.actions button{padding:10px}}
 @media(orientation:landscape) and (max-height:550px){body.running .shell{max-width:760px}body.running header{padding-bottom:4px}body.running .timer{width:min(32vw,190px,42dvh)}}
+
+/* Kiosk touch targets */
+.kiosk .brand{touch-action:none;user-select:none;-webkit-touch-callout:none}
+.kiosk button{min-height:48px;touch-action:manipulation}
+.kiosk .tile{min-height:100px}
