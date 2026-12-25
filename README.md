@@ -1,4 +1,4 @@
-# RoutinePilot 0.9.0
+# RoutinePilot 1.0.0
 Visual routine assistant / Vizuális rutinasszisztens / Assistant de routines visuel.
 
 Statikus webapp, nincs build és nincs szerveroldali alkalmazás. Magyar és francia felület; a nyelv és a saját katalógus nyelvenként helyben tárolódik. Nincs telemetria.
@@ -28,3 +28,5 @@ Hat offline minijáték, egy pontért egy menet. A játékidő a `games/config.j
 
 ## Kioszk mód
 A kezdőlapi Kioszkbeállítások alatt kapcsolható be. Az adminisztráció feloldásához tartsd nyomva a logót 7 másodpercig; újratöltéskor ismét lezár. Ez nem hozzáférés-védelem. A Wake Lock a böngésző támogatásától és láthatóságától függ; Fully Kioskban a képernyő ébren tartását a natív beállításokban is konfiguráld. Nedves érintőképernyő és natív TTS fizikai tesztje még szükséges. Offline hidegindítás Android Edge-ben ismert korlátozás.
+
+A v1.0 játékok: mozgó buborékok, ételválasztás, öt memória-pár, ugrás és ütközésvizsgálat, rétegzett állatfigurák. A játékon belüli pontszám nem növeli a rutinpont-egyenleget.
